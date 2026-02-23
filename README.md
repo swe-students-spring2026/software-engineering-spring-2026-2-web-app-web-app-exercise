@@ -1,14 +1,17 @@
 # Web Application Exercise
 
-A little exercise to build a web application following an agile development process. See the [instructions](instructions.md) for more detail.
+# Azure Mood
 
 ## Product vision statement
-
 See instructions. Delete this line and place the Product Vision Statement here.
+
+A mobile-first Mood Tracking web app using Flask + MongoDB
+To transform daily emotional reflection into a visually captivating journey.
+To empower users to map their inner lives through an elegant, intuitive calendar interface.
 
 ## User stories
 
-See instructions. Delete this line and place a link to the user stories here.
+ User Stories [https://github.com/swe-students-spring2026/2-web-app-azure_falcons/issues]
 
 ## Steps necessary to run the software
 
