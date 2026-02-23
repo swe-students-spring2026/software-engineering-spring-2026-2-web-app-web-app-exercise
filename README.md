@@ -4,16 +4,32 @@ A little exercise to build a web application following an agile development proc
 
 ## Product vision statement
 
-See instructions. Delete this line and place the Product Vision Statement here.
+Let Them Cook is an app for cooks to share their recipes, and take and rate other cooks' recipes.
 
 ## User stories
 
-See instructions. Delete this line and place a link to the user stories here.
+User Stories: [GitHub Issues Page](https://github.com/swe-students-spring2026/2-web-app-citrus_cyclones/issues)
 
 ## Steps necessary to run the software
 
-See instructions. Delete this line and place instructions to download, configure, and run the software here.
+1. Clone the repository and open it in VS Code.
+2. Create and activate a virtual environment:
+	- Windows PowerShell: `python -m venv .venv` then `.\.venv\Scripts\Activate.ps1`
+3. Install dependencies:
+	- `pip install flask pymongo python-dotenv`
+4. Create `.env` from `env.example`.
+5. For a guaranteed local demo (no MongoDB required), set in `.env`:
+	- `DEMO_MODE=true`
+6. Run the app:
+	- `python app.py`
+7. Open:
+	- `http://127.0.0.1:5000`
+
+Notes:
+- If you want to use a real MongoDB database, set `DEMO_MODE=false` and provide a valid `MONGO_URI`.
+- If MongoDB is unreachable, the app automatically falls back to in-memory demo data.
 
 ## Task boards
 
-See instructions. Delete this line and place a link to the task boards here.
+- Sprint 1: [GitHub Taskboard](https://github.com/orgs/swe-students-spring2026/projects/40)
+- Sprint 2: [GitHub Taskboard]()
