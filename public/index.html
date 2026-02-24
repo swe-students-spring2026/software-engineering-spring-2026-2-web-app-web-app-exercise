@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Link</title>
+  <link rel="stylesheet" href="main.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<h1 class="header">StudentLink</h1>
+<img src="../img/logo.png" class="logo" alt="">
+<p class="tagline">Create an account or log in</p>
+<form action="profile.html" method="get">
+  <div class="form-group">
+    <!-- <label for="fullName">Full Name</label> -->
+    <input id="fullName" name="fullName" type="text" autocomplete="name" required placeholder="Name">
+  </div>
+  <div class="form-group">
+    <!-- <label for="email">Email</label> -->
+    <input id="email" name="email" type="email" autocomplete="email" required placeholder="Email">
+  </div>
+  <div class="form-group">
+    <!-- <label for="password">Password</label> -->
+    <input id="password" name="password" type="password" required placeholder="Password">
+  </div>
+  <div class="btn">
+    <button type="submit" class="submit">
+      Sign Up
+    </button>
+  </div>
+</form>
+<div class="divider">
+  <span>Or log in with</span>
+</div>
+<div class="logo-row">
+  <button class="logo-btn">
+    <img src="../img/googlelogo.png" class="icon" alt="">
+    Google
+  </button>
+  <button class="logo-btn">
+    <img src="../img/github.png" class="icon" alt="">
+    Github
+  </button>
+</div>
+<div class="redirect">
+  <p>
+    Already have an account?&nbsp;<a href="login.html" class="link">Login</a>
+  </p>
+</div>
+</body>
