@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Repository Feed - Quantum Quails{% endblock %}
+
+{% block content %}
+<h1>Repository Feed</h1>
+
+{% for project in projects %}
+    <div>
+        <strong>{{ project.repo_name }}</strong><br>
+        {{ project.primary_language }}<br>
+        <a href="{{ project.repo_url }}" target="_blank">View Repo</a>
+        <hr>
+    </div>
+{% endfor %}
+{% endblock %}
