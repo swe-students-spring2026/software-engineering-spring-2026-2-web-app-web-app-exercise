@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=393, initial-scale=1.0" />
+  <title>MealPrep – Week</title>
+  <!-- base styles (status bar, shared bottom nav, etc.) -->
+  <link rel="stylesheet" href="styles.css" />
+  <!-- week-specific layout on top of the shared styles -->
+  <link rel="stylesheet" href="week.css" />
+</head>
+<body>
+
+  <div class="status-bar">
+    <span>9:41</span>
+    <span>●●●</span>
+  </div>
+
+  <div class="page-header">Week View</div>
+
+  <div class="content">
+
+    <!-- Week Navigation -->
+    <div class="week-nav">
+      <a href="{{ prev_week_url }}" class="week-nav-btn">‹ Prev</a>
+      <div>
+        <div class="week-nav-label">{{ week_label }}</div>
+        <div class="week-nav-sub">{{ week_sub_label }}</div>
+      </div>
+      <a href="{{ next_week_url }}" class="week-nav-btn">Next ›</a>
+    </div>
+
+    <!-- Day Blocks -->
+    {% for day in week_days %}
+    <div class="day-block">
+      <div class="day-header {% if day.is_today %}today{% endif %}">
+        <span class="day-name">
+          {{ day.name }}{% if day.is_today %} · Today{% endif %}
+        </span>
+        <div class="day-header-actions">
+          <!-- small up/down arrows to swap this day's meals with neighbour days -->
+          {% if not loop.first %}
+          <form action="/week/swap/{{ day.full_name }}/up" method="POST" style="display:inline;">
+            <button class="btn-small" type="submit">↑</button>
+          </form>
+          {% endif %}
+          {% if not loop.last %}
+          <form action="/week/swap/{{ day.full_name }}/down" method="POST" style="display:inline;">
+            <button class="btn-small" type="submit">↓</button>
+          </form>
+          {% endif %}
+          <form action="/delete-day/{{ day.full_name }}" method="POST"
+                style="display:inline;"
+                onsubmit="return confirm('Delete all meals for {{ day.name }}?')">
+            <button class="btn-small" type="submit">Delete</button>
+          </form>
+        </div>
+      </div>
+
+      {% set bf = day.meals.breakfast %}
+      {% set ln = day.meals.lunch %}
+      {% set dn = day.meals.dinner %}
+
+      {% if bf or ln or dn %}
+        <div class="meal-row">
+          <div class="meal-type">Breakfast</div>
+          <div class="meal-items {% if not bf %}empty{% endif %}">
+            {% if bf %}
+              {{ bf | map(attribute='name') | join(', ') | title }}
+            {% else %}
+              —
+            {% endif %}
+          </div>
+        </div>
+        <div class="meal-row">
+          <div class="meal-type">Lunch</div>
+          <div class="meal-items {% if not ln %}empty{% endif %}">
+            {% if ln %}
+              {{ ln | map(attribute='name') | join(', ') | title }}
+            {% else %}
+              —
+            {% endif %}
+          </div>
+        </div>
+        <div class="meal-row">
+          <div class="meal-type">Dinner</div>
+          <div class="meal-items {% if not dn %}empty{% endif %}">
+            {% if dn %}
+              {{ dn | map(attribute='name') | join(', ') | title }}
+            {% else %}
+              —
+            {% endif %}
+          </div>
+        </div>
+      {% else %}
+        <div class="meal-row">
+          <div class="meal-type"></div>
+          <div class="meal-items empty">No meals planned</div>
+        </div>
+      {% endif %}
+
+    </div>
+    {% endfor %}
+
+    <!-- Actions -->
+    <div class="delete-week-row">
+      <form action="/delete-week" method="POST"
+            onsubmit="return confirm('Delete the entire week plan?')">
+        <button class="btn-black-full" type="submit">Delete Week Plan</button>
+      </form>
+      <a href="/grocery/new" class="btn-outline-full">+ New Grocery List</a>
+    </div>
+
+  </div>
+
+</div><!-- end scroll-area -->
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav">
+    <a href="/simple-home.html" class="nav-tab">Home</a>
+    <a href="/simple-week.html" class="nav-tab active">Week</a>
+    <a href="/simple-day.html" class="nav-tab">Day</a>
+    <a href="/grocery-list" class="nav-tab">Grocery</a>
+    <a href="/grocery-history" class="nav-tab">History</a>
+  </nav>
+
+</body>
+</html>
