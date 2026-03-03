@@ -4,16 +4,62 @@ A little exercise to build a web application following an agile development proc
 
 ## Product vision statement
 
-See instructions. Delete this line and place the Product Vision Statement here.
+ResumeGo enables job applicants to improve their chances of landing interviews by providing AI-driven resume analysis, personalized feedback, and resume match score against job descriptions. 
 
 ## User stories
 
-See instructions. Delete this line and place a link to the user stories here.
+1. As an applicant for the job market, I want an AI software that can be my personal consultant on my resume and give me unlimited feedback.
+2. As an applicant, I want there to be an Agentic AI service that help me to enhance my resume, background prepping, and gives professional advise on where can be done better.
+3. As an applicant, I want a AI resume consultant website that help me analyze my resume and give professional suggestions then store all my resume analysis for different companies.
+4. As a job applicant, I want to edit past analyses so that I can update company or role information.
+5. As a job applicant, I want to delete past analyses so that I can keep my dashboard organized.
+6. As a job applicant, I want to receive actionable suggestions for improving my resume so that I can tailor it more effectively.
+7. As a job applicant, I want to upload my resume as a file so that the system can analyze it against job descriptions.
+8. As a job applicant, I want to create an account so that I can save and track my resume analyses over time.
+9. As a job applicant, I want to log into my account so that I can access my saved applications and analysis history.
+10. As a job applicant, I want to upload my resume as a file so that the system can analyze it against job descriptions.
+11. As a job applicant, I want to upload a job description so that I can evaluate how well my resume matches against that specific role.
+12. As a job applicant, I want to receive a resume score so that I can understand how competitive my resume is for the role.
+13. As a job applicant, I want to see my strongest matches and missing skills so that I understand my strengths and weaknesses.
+14. As a job applicant, I want each analysis to be saved so that I can track my applications over time.
+15. As a job applicant, I want to receive actionable suggestions for improving my resume so that I can tailor it more effectively.
 
 ## Steps necessary to run the software
 
-See instructions. Delete this line and place instructions to download, configure, and run the software here.
+**Install dependencies**
+   - Make sure you have Python 3.10+ installed.
+   - Install Pipenv (if not already installed):
+     ```bash
+     pip install pipenv
+
+**Run your pipenv**
+   Activation: pipenv shell
+
+
+**Run the Flask app**
+   
+   pipenv run flask --app appWeb run --debug
+   
+   Then, Click the URL shown in terminal (usually `http://127.0.0.1:5000`).
+**To play with our ResumeAgent**
+   Go to appRun.py and type: pipenv run python appRun.py
+
+
+
 
 ## Task boards
 
-See instructions. Delete this line and place a link to the task boards here.
+Here are the links for our task boards:
+
+### Sprint 1
+https://github.com/orgs/swe-students-spring2026/projects/48
+
+### Sprint 2
+https://github.com/orgs/swe-students-spring2026/projects/52
+
+
+
+## Security Notes
+- Each developer must use their own .env file.
+- API keys and database credentials must never be committed.
+- MongoDB Atlas database access is managed per-user for security.
