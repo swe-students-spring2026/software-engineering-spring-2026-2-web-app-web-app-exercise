@@ -1,0 +1,25 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+blinker = "*"
+click = "*"
+flask-debugtoolbar = "*"
+itsdangerous = "*"
+markupsafe = "*"
+python-dotenv = "==0.16.0"
+pytest = "*"
+pytest-flask = "*"
+coverage = "*"
+dnspython = "*"
+gunicorn = "*"
+pymongo = "*"
+jinja2 = "*"
+flask = "*"
+
+[dev-packages]
+
+[requires]
+python_version = "3.14"
