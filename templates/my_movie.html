@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-nav row" style="justify-content: space-between; margin-bottom:16px;">
+
+  <button onclick="history.back()" class="btn secondary">
+    ← Back
+  </button>
+
+  <div class="row gap">
+    <a href="{{ url_for('edit_my_movie', movie_id=movie._id) }}"
+       class="btn secondary">
+       Edit
+    </a>
+
+    <a href="{{ url_for('delete_my_movie', movie_id=movie._id) }}"
+       class="btn secondary">
+       Delete
+    </a>
+  </div>
+
+</div>
+
+
+
+<!-- TOP: poster + basic info -->
+<div class="detail-top card">
+  {% if movie.poster %}
+    <img class="poster-lg"
+        src="{{ url_for('static', filename='movie_photos/' + movie.poster) }}"
+        alt="Poster">
+  {% endif %}
+
+  <div>
+    <h2 class="movie-title">{{ movie.title }} <span class="muted">({{ movie.year }})</span></h2>
+    <p class="muted">{{ movie.genre }} · {{ movie.runtime }}</p>
+
+    <div class="meta">
+      <div><span class="label">Director:</span> {{ movie.director }}</div>
+    </div>
+  </div>
+</div>
+
+<!-- Logline -->
+ <section class="card">
+    <h3>Logline</h3>
+    <p>{{ movie.logline}}</p>
+ </section>
+
+<!-- Rating -->
+<section class="rating-summary card">
+  <div class="big-rating">
+    <div class="stars">⭐ {{ movie.avg_rating }} / 5</div>
+    <div class="muted">{{ movie.total_ratings }} ratings</div>
+  </div>
+</section>
+
+<!-- Cast & Crew -->
+<section class="card">
+  <h3>Cast</h3>
+  {% for cast in movie.cast %}
+  <div class="cast-row">
+    <div class="cast-name">{{ cast.name }}</div>
+    <div class="muted">{{ cast.role }}</div>
+  </div>
+  {% endfor %}
+
+  <hr style="border: none; border-top: 1px solid var(--border); margin: 12px 0;">
+
+  <h3>Crew</h3>
+  {% for crew in movie.crew %}
+  <div class="cast-row">
+    <div class="cast-name">{{ crew.name }}</div>
+    <div class="muted">{{ crew.role }}</div>
+  </div>
+  {% endfor %}
+</section>
+
+<!-- Stills -->
+{% if movie.stills %}
+  <section class="card">
+    <h3>Stills</h3>
+    {% for still in movie.stills %}
+      <img class="poster-lg"
+          src="{{ url_for('static', filename='movie_photos/' + still) }}"
+          alt="Stills">
+    {% endfor %}
+  </section>
+{% endif %}
+
+<!-- BTS -->
+{% if movie.bts %}
+  <section class="card">
+    <h3>BTS</h3>
+    {% for each_bts in movie.bts %}
+      <img class="poster-lg"
+          src="{{ url_for('static', filename='movie_photos/' + each_bts) }}"
+          alt="BTS">
+    {% endfor %}
+  </section>
+{% endif %}
+
+<!-- Comments -->
+<section class="card">
+  <h3>Top comments</h3>
+  {% for comment in comments %}
+  <div class="comment" id="comment-{{ comment.id }}">
+    <div class="row space-between">
+      <div>
+        <div class="comment-author">{{ comment.author_name }}</div>
+        <div class="muted small">
+          {{ comment.created_at }}
+          {% if comment.updated_at %}
+            <span class="muted small">(edited)</span>
+          {% endif %}
+        </div>
+      </div>
+
+      <form method="POST" action="/movie/{{ movie.id }}/comments/{{ comment.id }}/like">
+        {% if user.id|string in comment.get('liked_by', []) %}
+          <button class="like-btn liked" type="submit">👍 {{ comment.likes }}</button>
+        {% else %}
+          <button class="like-btn" type="submit">👍 {{ comment.likes }}</button>
+        {% endif %}
+      </form>
+    </div>
+
+    <p class="comment-text">{{ comment.content }}</p>
+
+    <details class="reply-box">
+      <summary class="reply-btn">Reply</summary>
+      <form method="POST" action="{{ url_for('reply_my_movie', movie_id= movie._id, comment_id=comment._id) }}">
+        <textarea name="reply" placeholder="Write a reply..."></textarea>
+        <button type="submit">Post Reply</button>        
+      </form>
+    </details>
+
+    {% if comment.replies %}
+      <div class="comment-author">Director's Reply: </div>
+      {% for reply in comment.replies %}
+        <div class="reply">
+          <p>{{ reply }}</p>
+        </div>
+      {% endfor %}
+    {% endif %}
+  </div>
+  {% endfor %}
+</section>
+
+{% endblock %}
