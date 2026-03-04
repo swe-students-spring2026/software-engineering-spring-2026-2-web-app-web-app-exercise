@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MicroHabit Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+    <div class="dashboard-wrapper">
+    <h1>Welcome to MicroHabit Dashboard</h1>
+
+    <div class="habit-actions">
+      <a href="{{ url_for('dashboard.add_habit_page') }}" class="primary-button">Add Habit</a>
+      <a href="{{ url_for('dashboard.create_habit_get') }}" class="primary-button">View Habits</a>
+      <a href="{{ url_for('dashboard.profile') }}" class=""primary-button>Profile</a>
+    </div>
+
+   <h2>Habit List</h2>
+
+
+    {% if habits %}
+       <ul>
+    {% for habit in habits %}
+       <li>
+            <span>{{ habit.name }}</span>
+
+            <form method="POST" action="{{ url_for('dashboard.toggle_habit', habit_id=habit._id) }}">
+                <button type="submit" class="primary-button small-button complete_btn">
+                    {% if habit.completed_today %}
+                    Incomplete
+                    {% else %} 
+                    Complete
+                    {% endif %}
+                </button>
+            </form>
+
+            <span class="streak-text">Streak: {{ habit.streak }}</span>
+
+            {% if today_str %} 
+            <span class="muted" style="text-align:center; margin-top:6px;">Today: {{today_str}}</span>
+            {% endif %}
+
+            <div class="habit-actions">
+                <a href="{{ url_for('dashboard.edit_habit', habit_id=habit._id) }}" class="primary-button edit-btn">Edit </a>
+
+            <form method="POST" action="{{ url_for('dashboard.delete_habit', habit_id=habit._id) }}">
+                <button type="submit">Delete</button>
+            </form>
+            </div>
+        </li>
+    {% endfor %}
+    </ul>
+   {% else %}
+       <p>No habits yet. Add one above </p>
+   {% endif %}
+    
+    <form action="{{ url_for('dashboard.search_habits') }}" method="GET" style="margin-top: 12px;">
+        <input class="search-input" type="text" name="q" placeholder="Search habits by name..." aria-label="Search habits">
+        <button type="submit" class="primary-button small-button" style="width:auto">Search Habits</button>
+    </form>
+
+    <a href="/logout" class="logout-link">Logout</a>
+   
+</div>
+</body>
+</html>
