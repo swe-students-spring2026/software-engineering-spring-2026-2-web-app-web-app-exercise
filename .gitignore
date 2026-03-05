@@ -146,3 +146,8 @@ dmypy.json
 
 # Cython debug symbols
 cython_debug/
+
+# db bootstrap files
+mongodb/*.zip
+mongodb/*.json
+mongodb/version
