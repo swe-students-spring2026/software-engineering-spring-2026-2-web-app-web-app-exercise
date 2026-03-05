@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=393, initial-scale=1.0" />
+  <title>MealPrep – Day</title>
+  <!-- base styles (status bar, shared bottom nav, etc.) -->
+  <link rel="stylesheet" href="/static/styles.css" />
+  <!-- week-specific layout on top of the shared styles -->
+  <link rel="stylesheet" href="/static/week.css" />
+</head>
+<body>
+
+  <div class="status-bar">
+    <span>9:41</span>
+  </div>
+
+  <div class="page-header">Day View</div>
+
+  <div class="day-summary">
+    Total Calories: {{ calories }} cal
+  </div>
+
+  <div class="content">
+
+    <div class="day-block">
+      <div class="day-header">
+        <span class="day-name">
+          {{ weekday_display }}
+        </span>
+        <div class="day-header-actions">
+          <form action="/delete-day/{{ weekday }}" method="POST"
+                style="display:inline;"
+                onsubmit="return confirm('Delete all meals for {{ weekday_display }}?')">
+            <button class="btn-small" type="submit">Delete</button>
+          </form>
+        </div>
+      </div>
+
+    <!-- ── BREAKFAST ── -->
+    {% set bf_calories = meals.breakfast | sum(attribute='calorie_amount') %}
+    <div class="meal-row">
+      <div class="meal-header">
+        <div class="meal-type">Breakfast</div>
+        <div class="meal-calories">
+          {{ bf_calories }} cal
+          <!-- swap Breakfast down with Lunch -->
+          <form action="/day/swap/{{ weekday }}/breakfast/down" method="POST" style="display:inline;">
+            <button class="btn-small" type="submit">↓</button>
+          </form>
+        </div>
+      </div>
+      <div class="meal-items">
+        {% for food in meals.breakfast %}
+          <div class="food-item">
+            {{ food.name | title }} ({{ food.food_amount }}g)
+            {% if not food.get('is_generated', False) %}
+            <form action="/delete-by-content/{{ food.name }}/{{ weekday }}/breakfast" method="POST" style="display:inline;">
+              <button class="btn-small" type="submit" onclick="return confirm('Delete {{ food.name }}?')">×</button>
+            </form>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- ── LUNCH ── -->
+    {% set ln_calories = meals.lunch | sum(attribute='calorie_amount') %}
+    <div class="meal-row">
+      <div class="meal-header">
+        <div class="meal-type">Lunch</div>
+        <div class="meal-calories">
+          {{ ln_calories }} cal
+          <!-- swap Lunch up with Breakfast -->
+          <form action="/day/swap/{{ weekday }}/lunch/up" method="POST" style="display:inline;">
+            <button class="btn-small" type="submit">↑</button>
+          </form>
+          <!-- swap Lunch down with Dinner -->
+          <form action="/day/swap/{{ weekday }}/lunch/down" method="POST" style="display:inline;">
+            <button class="btn-small" type="submit">↓</button>
+          </form>
+        </div>
+      </div>
+      <div class="meal-items">
+        {% for food in meals.lunch %}
+          <div class="food-item">
+            {{ food.name | title }} ({{ food.food_amount }}g)
+            {% if not food.get('is_generated', False) %}
+            <form action="/delete-by-content/{{ food.name }}/{{ weekday }}/lunch" method="POST" style="display:inline;">
+              <button class="btn-small" type="submit" onclick="return confirm('Delete {{ food.name }}?')">×</button>
+            </form>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- ── DINNER ── -->
+    {% set dn_calories = meals.dinner | sum(attribute='calorie_amount') %}
+    <div class="meal-row">
+      <div class="meal-header">
+        <div class="meal-type">Dinner</div>
+        <div class="meal-calories">
+          {{ dn_calories }} cal
+          <!-- swap Dinner up with Lunch -->
+          <form action="/day/swap/{{ weekday }}/dinner/up" method="POST" style="display:inline;">
+            <button class="btn-small" type="submit">↑</button>
+          </form>
+        </div>
+      </div>
+      <div class="meal-items">
+        {% for food in meals.dinner %}
+          <div class="food-item">
+            {{ food.name | title }} ({{ food.food_amount }}g)
+            {% if not food.get('is_generated', False) %}
+            <form action="/delete-by-content/{{ food.name }}/{{ weekday }}/dinner" method="POST" style="display:inline;">
+              <button class="btn-small" type="submit" onclick="return confirm('Delete {{ food.name }}?')">×</button>
+            </form>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    </div>
+
+  </div>
+
+</div><!-- end scroll-area -->
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav">
+    <a href="/week" class="nav-tab">Week</a>
+    <a href="/day" class="nav-tab active">Day</a>
+    <a href="/grocery-list" class="nav-tab">Grocery</a>
+    <a href="/grocery-history" class="nav-tab">History</a>
+    <a href="/logout" class="nav-tab">Logout</a>
+  </nav>
+
+</body>
+</html>

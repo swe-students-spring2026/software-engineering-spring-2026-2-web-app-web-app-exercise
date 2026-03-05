@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=393, initial-scale=1.0" />
+  <title>MealPrep - New Grocery List</title>
+  <!-- use the same bottom-nav styles as week/day/home -->
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="status-bar">
+    <span>9:41</span>
+  </div>
+  <div class="page-header">New Grocery List</div>
+  <div class="content">
+    <div class="section-label">Current Items</div>
+
+    {% for category_name, items in categories.items() %}
+    <div class="category-block">
+      <div class="category-title">
+        <span class="cat-display">{{ category_name }}</span> 
+        <span class="cat-display">Breakfast</span></div>
+      {% for item in items %}
+      <div class="item-row">
+        <form method="POST" action="{{ url_for('grocery.delete_item', item_id=item._id) }}" style="display: inline;">
+          <button type="submit" class="btn-delete" onclick="return confirm('Delete this item?')">Delete</button>
+        </form>
+        <span class="item-name">{{ item.name }}</span>
+        <span class="item-amount">{{ item.amount }}</span>
+        <form method="POST" action="{{ url_for('grocery.toggle_breakfast', item_id=item._id) }}" style="display: inline;">
+          <label>
+            <input type="checkbox" name="breakfast" 
+                   onchange="this.form.submit()"
+                   {% if item.breakfast %}checked{% endif %}>
+            Breakfast
+          </label>
+        </form>
+      </div>
+      {% endfor %}
+    </div>  
+    {% endfor %}
+
+    <div class="section-label add-section">Add New Item</div>
+    {%if error%}
+    <div class="error-message">
+      {{ error }}
+    </div>
+    {%endif%}
+    <form method="POST" action="{{ url_for('grocery.grocery_list') }}">
+      <div class="form-group">
+        <label for="food-name">Food Name:</label>
+        <input type="text" id="food-name" name="name" placeholder="Food Item" />
+      </div>
+      <div class="form-group">
+        <label for="amount">Amount:</label>
+        <input type="text" id="amount" name="amount" placeholder="Amount" />
+      </div>
+      <button type="submit" class="btn-add-item">Add Item</button>
+    </form>
+  </div>
+
+  <!-- Bottom nav -->
+  <nav class="bottom-nav">
+    <a href="/week" class="nav-tab">Week</a>
+    <a href="/day" class="nav-tab">Day</a>
+    <a href="/grocery-list" class="nav-tab active">Grocery</a>
+    <a href="/grocery-history" class="nav-tab">History</a>
+    <a href="/logout" class="nav-tab">Logout</a>
+  </nav>
+</body>
+</html>
