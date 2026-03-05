@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lost & Found</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="phone">
+<div class="screen">
+
+  <div class="topbar">
+    <div class="avatar-dot"></div>
+    <div class="page-title">Found</div>
+  </div>
+
+  <div class="main">
+
+    <!-- Search -->
+    <form method="GET" action="/search" style="margin-bottom:14px;">
+      <input class="search-input input-gray" type="text" name="query" placeholder="Search posts">
+    </form>
+
+    <!-- Posts List -->
+    {% if posts|length == 0 %}
+      <div class="detail-block">
+        <p style="margin:0;">No posts yet.</p>
+      </div>
+    {% endif %}
+
+    {% for post in posts %}
+      <a href="/posts/{{ post._id }}" style="text-decoration:none; color:inherit;">
+        <div class="item-row">
+
+          <div class="thumb"></div>
+
+          <div>
+            <p class="item-title">{{ post.title }}</p>
+
+            {% if post.location_text %}
+              <p class="item-meta">{{ post.location_text }}</p>
+            {% endif %}
+
+            <p class="item-desc">{{ post.description }}</p>
+
+            <p class="item-meta">{{ post.type }} | {{ post.status }}</p>
+
+            {% if post.created_at %}
+              <p class="item-meta"><small>Posted: {{ post.created_at }}</small></p>
+            {% endif %}
+          </div>
+
+        </div>
+      </a>
+    {% endfor %}
+
+  </div>
+
+  <!-- Bottom buttons pinned to bottom -->
+  <div class="bottom-actions">
+    <a href="/posts/new" class="primary-btn" style="flex:1; margin:0; text-align:center;">Create Post</a>
+    <a href="{{ url_for('profile') }}" class="primary-btn" style="flex:1; margin:0; text-align:center;">Profile</a>
+  </div>
+
+</div>
+</div>
+
+</body>
+</html>
