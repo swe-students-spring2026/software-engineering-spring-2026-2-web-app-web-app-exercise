@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Search{% endblock %}
+{% block subtitle %}Search Applications{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='internship.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="section-title">Search</div>
+
+<form method="GET" action="{{ url_for('listings.search') }}" class="search-bar">
+  <input
+    type="text"
+    name="q"
+    value="{{ query }}"
+    class="search-input"
+  />
+  <input type="hidden" name="sort" value="{{ sort }}">
+  <input type="hidden" name="per_page" value="{{ per_page }}">
+  <button class="btn-app primary small" type="submit">Search</button>
+</form>
+
+<div class="search-meta">
+  <div class="search-count">
+    {% if total == 0 %}
+      No results
+    {% else %}
+      {{ total }} result{{ '' if total == 1 else 's' }}
+    {% endif %}
+  </div>
+
+  <form method="GET" action="{{ url_for('listings.search') }}" class="search-controls">
+    <input type="hidden" name="q" value="{{ query }}">
+    <input type="hidden" name="page" value="1">
+
+    <select name="sort" class="select" onchange="this.form.submit()">
+      {% for opt in sort_options %}
+        <option value="{{ opt }}" {% if opt == sort %}selected{% endif %}>{{ opt }}</option>
+      {% endfor %}
+    </select>
+
+    <select name="per_page" class="select" onchange="this.form.submit()">
+      {% for n in [5,10,20,50] %}
+        <option value="{{ n }}" {% if per_page == n %}selected{% endif %}>{{ n }} / page</option>
+      {% endfor %}
+    </select>
+  </form>
+</div>
+
+{% if internships %}
+  <div class="list-stack">
+    {% for internship in internships %}
+      <div class="app-card">
+        <div class="item-row">
+          <div class="item-main">
+            <p class="item-title truncate">{{ internship.company_name }}</p>
+            <p class="item-sub truncate">{{ internship.job_title }} · {{ internship.location }}</p>
+            <p class="item-sub truncate">
+            {% if internship.status == 'not_applied' %}
+              Not Yet Applied
+            {% elif internship.status == 'applied' %}
+              Applied
+            {% else %}
+              Unknown Status
+            {% endif %}</p>
+          </div>
+          <div>
+            <span class="status-pill">{{ internship.deadline }}</span>
+          </div>
+        </div>
+
+        <div class="card-actions" style="justify-content:flex-end;">
+          <a href="{{ url_for('applications.detail', application_id=internship._id) }}"
+             class="btn-app outline small">
+            View
+          </a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="pager">
+    <div class="pager-inner">
+      <a class="pager-link {% if page <= 1 %}disabled{% endif %}"
+         href="{{ url_for('listings.search', q=query, sort=sort, per_page=per_page, page=page-1) }}">
+        Prev
+      </a>
+
+      <span class="pager-label">Page {{ page }} / {{ total_pages }}</span>
+
+      <a class="pager-link {% if page >= total_pages %}disabled{% endif %}"
+         href="{{ url_for('listings.search', q=query, sort=sort, per_page=per_page, page=page+1) }}">
+        Next
+      </a>
+    </div>
+  </div>
+
+{% else %}
+  <div class="app-card empty-card">
+    <p class="text-muted-app">No matching applications.</p>
+  </div>
+{% endif %}
+
+{% endblock %}

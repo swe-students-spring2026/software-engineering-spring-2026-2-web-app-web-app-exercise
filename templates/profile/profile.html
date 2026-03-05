@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block subtitle %}Your dashboard{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='profile.css') }}">
+{% endblock %}
+
+{% block content %}
+  {% set display_email = current_user.email if current_user.is_authenticated else "example@gmail.com" %}
+
+  <!-- Profile -->
+  <div class="app-card block-space">
+    <div class="profile-header">
+      {% if user.get('profile_picture') %}
+        <img src="{{ url_for('static', filename=user.get('profile_picture')) }}" alt="Profile Photo" class="profile-avatar-img">
+      {% else %}
+        <div class="profile-avatar">Profile Photo</div>
+      {% endif %}
+
+      <div class="profile-info">
+        <div class="profile-name">
+          {{ user.get('full_name', display_email) }}
+          <span class="text-muted-app">★</span>
+        </div>
+
+        <div class="profile-school">
+          {{ user.get('university', 'University') }} / {{ user.get('major', 'Major') }}
+        </div>
+
+        <div class="profile-grad text-muted-app">
+          {{ user.get('grad_year', 'Graduation year') }}
+        </div>
+      </div>
+    </div>
+
+    <div class="profile-bio">
+      {{ user.get('bio', 'No bio yet. Edit your profile to add one.') }}
+    </div>
+
+    <div class="profile-actions">
+      <a href="{{ url_for('auth_profile.edit_profile') }}" class="btn-app primary full">
+        Edit profile
+      </a>
+    </div>
+  </div>
+
+  <!-- Resume -->
+  <div class="section-title">Resume</div>
+
+  <div class="app-card block-space">
+    <div class="row-between">
+      <div class="card-title">Resume upload [PDF]</div>
+
+      <form method="POST" action="{{ url_for('auth_profile.resume_demo') }}">
+        <button type="submit" class="btn-app primary small">Update</button>
+      </form>
+    </div>
+
+    <div class="resume-preview block-tight">
+      <iframe
+        src="{{ url_for('static', filename='resume.pdf') }}"
+        title="Resume preview"
+        class="resume-iframe"
+      ></iframe>
+    </div>
+
+    <div class="row-between block-tight">
+      <a class="link" href="{{ url_for('static', filename='resume_demo.pdf') }}" target="_blank">
+        Open full PDF
+      </a>
+      <span class="small-muted">Scroll inside preview</span>
+    </div>
+  </div>
+  <!-- Links -->
+<div class="section-title">Links</div>
+
+<div class="app-card">
+  <div class="row-between align-top">
+    <div class="link-list">
+      <div>
+        Website &nbsp;
+        {% if user.get('website_url') %}
+          <a href="{{ user['website_url'] }}" class="link underline" target="_blank" rel="noopener noreferrer">{{ user['website_url'] }}</a>
+        {% else %}
+          <span class="text-muted-app">Not set</span>
+        {% endif %}
+      </div>
+      <div>
+        LinkedIn &nbsp;
+        {% if user.get('linkedin_url') %}
+          <a href="{{ user['linkedin_url'] }}" class="link underline" target="_blank" rel="noopener noreferrer">{{ user['linkedin_url'] }}</a>
+        {% else %}
+          <span class="text-muted-app">Not set</span>
+        {% endif %}
+      </div>
+      <div>
+        Portfolio &nbsp;
+        {% if user.get('portfolio_url') %}
+          <a href="{{ user['portfolio_url'] }}" class="link underline" target="_blank" rel="noopener noreferrer">{{ user['portfolio_url'] }}</a>
+        {% else %}
+          <span class="text-muted-app">Not set</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <a href="{{ url_for('auth_profile.edit_links') }}" class="btn-app primary small">Edit links</a>
+  </div>
+</div>
+{% endblock %}

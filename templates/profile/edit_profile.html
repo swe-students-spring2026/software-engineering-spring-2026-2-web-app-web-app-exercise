@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Edit Profile{% endblock %}
+{% block subtitle %}Edit your info{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='profile.css') }}">
+{% endblock %}
+
+{% block content %}
+  <!-- Preview card -->
+  <div class="app-card block-space">
+    <div class="profile-header">
+      {% if user.get('profile_picture') %}
+        <img src="{{ url_for('static', filename=user.get('profile_picture')) }}" alt="Profile Photo" class="profile-avatar-img">
+      {% else %}
+        <div class="profile-avatar">Profile Photo</div>
+      {% endif %}
+
+      <div class="profile-info">
+        <div class="profile-name">
+          {{ user.get('full_name', 'Full name') }}
+          <span class="text-muted-app">★</span>
+        </div>
+
+        <div class="profile-school">
+          {{ user.get('university', 'University') }} / {{ user.get('major', 'Major') }}
+        </div>
+
+        <div class="profile-grad text-muted-app">
+          {{ user.get('grad_year', 'Graduation year') }}
+        </div>
+      </div>
+    </div>
+    
+    {% if user.get('profile_picture') %}
+    <div class="block-tight">
+      <form method="POST" action="{{ url_for('auth_profile.remove_profile_picture') }}">
+        <button type="submit" class="btn-app full" onclick="return confirm('Are you sure you want to remove your profile picture?');">Remove Profile Photo</button>
+      </form>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Edit fields -->
+  <div class="section-title">Edit Profile</div>
+
+  <div class="app-card block-space">
+    <form class="profile-form" method="POST" action="{{ url_for('auth_profile.edit_profile_submit') }}" enctype="multipart/form-data">
+      <div class="field">
+        <label>Profile Picture</label>
+        <input class="input" type="file" name="profile_picture" accept="image/png,image/jpeg,image/jpg,image/gif">
+        <small class="text-muted-app">Allowed formats: PNG, JPG, JPEG, GIF (Max 5MB)</small>
+      </div>
+
+      <div class="field">
+        <label>Full name</label>
+        <input class="input" type="text" name="full_name" placeholder="Full name"
+               value="{{ user.get('full_name', '') }}">
+      </div>
+
+      <div class="field">
+        <label>University</label>
+        <input class="input" type="text" name="university" placeholder="University"
+               value="{{ user.get('university', '') }}">
+      </div>
+
+      <div class="field">
+        <label>Major</label>
+        <input class="input" type="text" name="major" placeholder="Major"
+               value="{{ user.get('major', '') }}">
+      </div>
+
+      <div class="field">
+        <label>Graduation year</label>
+        <input class="input" type="text" name="grad_year" placeholder="2026"
+               value="{{ user.get('grad_year', '') }}">
+      </div>
+
+      <div class="field">
+        <label>Bio</label>
+        <textarea class="textarea" name="bio" rows="3" placeholder="Short bio...">{{ user.get('bio', '') }}</textarea>
+      </div>
+
+      <button type="submit" class="btn-app primary full">Save changes</button>
+    </form>
+
+    <div class="block-tight">
+      <a href="{{ url_for('auth_profile.update_password') }}" class="btn-app full">
+        Update password
+      </a>
+    </div>
+  </div>
+
+  <!-- Danger zone -->
+  <div class="app-card">
+    <a href="{{ url_for('auth_profile.logout') }}" class="btn-app full">
+      Log out
+    </a>
+
+    <div class="danger-links">
+      <a href="{{ url_for('auth_profile.delete_profile') }}" class="danger-link">
+        Delete profile
+      </a>
+    </div>
+  </div>
+{% endblock %}
