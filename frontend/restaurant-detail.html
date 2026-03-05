@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ restaurant.name }}</title>
+  <link rel="stylesheet" href="globals.css" />
+</head>
+<body>
+  <div class="phone">
+    <div class="header">{{ restaurant.name }}</div>
+    <div class="content scroll">
+      <div class="restaurant-top">
+        <div class="avatar">
+          <img src="images/restaurant-icon.png" alt="" />
+        </div>
+        <div class="restaurant-info">
+          <div class="username">{{ restaurant.name }}</div>
+          <div class="group-description">{% if avg_rating is not none %}{{ avg_rating }}{% else %}—{% endif %}</div>
+          <div class="address">{{ restaurant.address }}</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Reviews ({{ review_count }})</h2>
+
+      <form method="get" action="/restaurant/{{ restaurant._id }}" class="filter-form">
+        <label class="form-label">Group</label>
+        <select name="group_id" class="form-input">
+          <option value="">All</option>
+          {% for g in filter_groups %}
+          <option value="{{ g._id }}" {% if selected_group_id == (g._id|string) %}selected{% endif %}>{{ g.name }}</option>
+          {% endfor %}
+        </select>
+        <label class="form-label">Sort</label>
+        <select name="sort" class="form-input">
+          <option value="">Default</option>
+          <option value="rating_high" {% if selected_sort == 'rating_high' %}selected{% endif %}>Highest rating</option>
+          <option value="rating_low" {% if selected_sort == 'rating_low' %}selected{% endif %}>Lowest rating</option>
+        </select>
+        <button type="submit" class="btn">Apply</button>
+      </form>
+
+      {% for r in reviews %}
+      <div class="review-card">
+        <div class="form-subtext">{{ r.author_name }} · {{ r.group_name }} · {% if r.rating is not none %}{{ r.rating }}{% else %}—{% endif %}</div>
+        <p class="form-text">{{ r.text or '' }}</p>
+      </div>
+      {% else %}
+      <p>No reviews.</p>
+      {% endfor %}
+      </div>
+    </div>
+    <div class="navbar">
+        <button class="nav-btn" onclick="location.href='/'">Home</button>
+        <button class="nav-btn" onclick="location.href='/review/new'">Post</button>
+        <button class="nav-btn" onclick="location.href='/profile'">Profile</button>
+        <button class="nav-btn" onclick="location.href='/groups'">Groups</button>
+    </div>
+  </div>
+</body>
+</html>
