@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Active List</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/shared.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/active_list.css') }}">
+</head>
+<body>
+    {% set selected_list = active_list %}
+    {% set selected_name = selected_list.name if selected_list else None %}
+    {% set active_name = request.args.get('active') or selected_name %}
+
+    <main class="page">
+        <header class="header">
+            <a
+                class="back-link"
+                href="{{ url_for('auth_bp.home', active=active_name) if active_name else url_for('auth_bp.home') }}"
+                aria-label="Back"
+            >←</a>
+            <h1 class="title" id="activeListTitle">{{ selected_name or "Active List Name" }}</h1>
+        </header>
+
+        <section class="list-frame" id="activeListFrame" aria-label="List categories">
+            {% if selected_list and selected_list.categories %}
+                {% for category in selected_list.categories %}
+                    <details class="category-group">
+                        <summary class="category-toggle">{{ category.name }}</summary>
+                        <div class="category-items">
+                            {% if category['items'] %}
+                                {% for item in category['items'] %}
+                                    <div class="item-row" data-item-id="{{ item.id }}">
+                                        <span class="item-name">{{ item.name }}</span>
+                                        <span class="item-qty">{{ item.quantity }}</span>
+                                        <button
+                                            class="item-check"
+                                            type="button"
+                                            aria-label="Toggle {{ item.name }} complete"
+                                            aria-pressed="false"
+                                            data-item-id="{{ item.id }}"
+                                            data-item-name="{{ item.name }}"
+                                            data-item-quantity="{{ item.quantity }}"
+                                            data-item-category="{{ category.name }}"
+                                            data-list-name="{{ selected_name }}"
+                                            data-item-status="{{ item.status }}"
+                                        ></button>
+                                    </div>
+                                {% endfor %}
+                            {% else %}
+                                <div class="empty-row">No items yet</div>
+                            {% endif %}
+                        </div>
+                    </details>
+                {% endfor %}
+            {% else %}
+                <div class="empty-row"></div>
+            {% endif %}
+        </section>
+
+        <nav class="bottom-nav" aria-label="Bottom navigation">
+            <a
+                class="icon-button"
+                href="{{ url_for('auth_bp.home', active=active_name) if active_name else url_for('auth_bp.home') }}"
+                aria-label="Home"
+            >
+                <img src="{{ url_for('static', filename='images/home_icon.png') }}" alt="Home icon" />
+            </a>
+            <a
+                class="icon-button"
+                href="{{ url_for('items_bp.create_item_form', active=active_name) if active_name else url_for('items_bp.create_item_form') }}"
+                aria-label="Add"
+            >
+                <img src="{{ url_for('static', filename='images/plus_icon.png') }}" alt="Plus icon" />
+            </a>
+            <a
+                class="icon-button"
+                href="{{ url_for('auth_bp.profile', active=active_name) if active_name else url_for('auth_bp.profile') }}"
+                aria-label="Profile"
+            >
+                <img src="{{ url_for('static', filename='images/list_icon.png') }}" alt="Profile icon" />
+            </a>
+        </nav>
+    </main>
+
+    <script id="activeListData" type="application/json">{{ selected_list|tojson }}</script>
+    <script>
+        const updateItemUrlTemplate = "{{ url_for('items_bp.update_item', item_id='ITEM_ID_PLACEHOLDER') }}";
+
+        function itemUpdateUrl(itemId) {
+            return updateItemUrlTemplate.replace("ITEM_ID_PLACEHOLDER", encodeURIComponent(itemId));
+        }
+
+        async function updateItemStatus(checkButton, checked) {
+            const itemId = checkButton.dataset.itemId;
+            const body = new URLSearchParams({
+                list: checkButton.dataset.listName || "",
+                category: checkButton.dataset.itemCategory || "",
+                name: checkButton.dataset.itemName || "",
+                quantity: checkButton.dataset.itemQuantity || "1",
+                status: checked ? "pantry" : "to_buy",
+            });
+
+            const response = await fetch(itemUpdateUrl(itemId), {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded",
+                },
+                body: body.toString(),
+                credentials: "same-origin",
+                redirect: "follow",
+            });
+
+            if (!response.ok) {
+                throw new Error(`Failed to update ${itemId}`);
+            }
+        }
+
+        document.querySelectorAll(".item-check").forEach((checkButton) => {
+            checkButton.addEventListener("click", async () => {
+                const nextChecked = !checkButton.classList.contains("checked");
+
+                checkButton.classList.toggle("checked", nextChecked);
+                checkButton.setAttribute("aria-pressed", String(nextChecked));
+                checkButton.textContent = nextChecked ? "x" : "";
+
+                try {
+                    await updateItemStatus(checkButton, nextChecked);
+                } catch (error) {
+                    checkButton.classList.toggle("checked", !nextChecked);
+                    checkButton.setAttribute("aria-pressed", String(!nextChecked));
+                    checkButton.textContent = !nextChecked ? "x" : "";
+                    alert("Could not save checkbox state to MongoDB.");
+                }
+            });
+        });
+    </script>
+</body>
+</html>

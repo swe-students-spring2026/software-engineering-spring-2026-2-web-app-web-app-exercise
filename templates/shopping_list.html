@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	    <title>Shopping List</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/shared.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/shopping_list.css') }}">
+</head>
+<body>
+	<main class="page">
+		<header class="header">
+			<button class="arrow-button" type="button" aria-label="Back">←</button>
+			<h1>List Name</h1>
+			<button class="arrow-button" type="button" aria-label="Share">↱</button>
+		</header>
+
+		{% set categories = [] %}
+		{% for item in items %}
+			{% set category_name = item.category or 'Uncategorized' %}
+			{% if category_name not in categories %}
+				{% set _ = categories.append(category_name) %}
+			{% endif %}
+		{% endfor %}
+		{% if categories|length == 0 %}
+			{% set categories = ['Category 1', 'Category 2', 'Category 3'] %}
+		{% endif %}
+
+		<section class="list-box" aria-label="Categories">
+			{% for category in categories %}
+				<details class="category-block">
+					<summary class="category-toggle">{{ category }}</summary>
+					<div class="category-items">
+						{% set ns = namespace(found=false) %}
+						{% for item in items %}
+							{% set item_category = item.category or 'Uncategorized' %}
+							{% if item_category == category %}
+								{% set ns.found = true %}
+								<div class="item-row">
+									<span>{{ item.name }}</span>
+									<span class="item-qty">{{ item.quantity }}</span>
+								</div>
+							{% endif %}
+						{% endfor %}
+						{% if not ns.found %}
+							<div class="item-empty">No items</div>
+						{% endif %}
+					</div>
+				</details>
+			{% endfor %}
+		</section>
+
+		<div class="action-row">
+			<button class="btn-primary btn-list-action" type="button">Activate</button>
+			<button class="btn-primary btn-list-action" type="button">Edit</button>
+			<button class="btn-primary btn-list-action" type="button">Delete</button>
+		</div>
+
+		<nav class="bottom-nav" aria-label="Bottom navigation">
+			<a class="icon-button" href="{{ url_for('auth_bp.home') }}" aria-label="Home">
+				<img src="{{ url_for('static', filename='images/home_icon.png') }}" alt="Home icon" />
+			</a>
+			<a class="icon-button" href="{{ url_for('items_bp.create_item_form') }}" aria-label="Add">
+				<img src="{{ url_for('static', filename='images/plus_icon.png') }}" alt="Plus icon" />
+			</a>
+			<a class="icon-button" href="{{ url_for('auth_bp.profile') }}" aria-label="Profile">
+				<img src="{{ url_for('static', filename='images/list_icon.png') }}" alt="Profile icon" />
+			</a>
+		</nav>
+	</main>
+</body>
+</html>

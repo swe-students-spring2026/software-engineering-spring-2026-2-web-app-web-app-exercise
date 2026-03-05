@@ -1,0 +1,50 @@
+body {
+    display: flex;
+    justify-content: center;
+}
+
+.register-card {
+    padding: calc(env(safe-area-inset-top) + 36px) 22px env(safe-area-inset-bottom);
+}
+
+h1 {
+    margin: 104px 0 0;
+    font-size: 4.9rem;
+}
+
+form {
+    margin-top: 64px;
+}
+
+.field {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+label {
+    width: 160px;
+    font-size: 1.8rem;
+    font-weight: 400;
+}
+
+input[type="text"],
+input[type="password"] {
+    font-size: 1.3rem;
+}
+
+.register-btn {
+    display: block;
+    margin: 12px 0 0 auto;
+    min-width: 176px;
+    height: 52px;
+    font-size: 1.6rem;
+    font-weight: 400;
+}
+
+.error {
+    margin-bottom: 12px;
+    color: #b00020;
+    font-size: 0.95rem;
+}

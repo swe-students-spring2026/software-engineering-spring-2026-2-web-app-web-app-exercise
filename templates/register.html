@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/shared.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}">
+</head>
+<body>
+    <main class="register-card">
+        <h1>Sign In</h1>
+
+        {% if error %}
+        <script>
+            alert("{{ error }}");
+        </script>
+        {% endif %}
+
+        <form method="post" action="{{ url_for('auth_bp.register') }}">
+            <div class="field">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" autocomplete="username" required />
+            </div>
+
+            <div class="field">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" autocomplete="new-password" required />
+            </div>
+
+            <div class="field">
+                <label for="confirm_password">Confirm</label>
+                <input type="password" id="confirm_password" name="confirm_password" autocomplete="new-password" required />
+            </div>
+
+            <button type="submit" class="btn-primary register-btn">Create Account</button>
+        </form>
+    </main>
+</body>
+</html>
