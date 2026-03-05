@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Group Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='globals.css') }}" />
+  </head>
+
+  <body>
+    <div class="phone">
+
+      <div class="header">Group</div>
+
+      <div class="content scroll">
+
+        <div class="group-info">
+          <h2>{{ group.name }}</h2>
+          <p class="group-description">
+            {{ group.description }}
+          </p>
+        </div>
+
+        <div class="section">
+          <h3>Members</h3>
+
+          <div class="member-scroll">
+
+            {% for member in group.members %}
+            <div class="member">
+              <div class="member-avatar"></div>
+              <p>{{ member }}</p>
+            </div>
+            {% endfor %}
+
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>Group Reviews</h3>
+
+          {% if reviews %}
+            {% for r in reviews %}
+            <div class="review-card">
+              <h4>{{ r.restaurant_name }}</h4>
+              <p>{{ "★" * r.rating }}</p>
+              <p>{{ r.text }}</p>
+              <small>by {{ r.author_name }}</small>
+            </div>
+            {% endfor %}
+          {% else %}
+            <p>No reviews yet.</p>
+          {% endif %}
+
+        </div>
+
+        <div class="group-actions">
+          <button class="invite-btn" onclick="navigator.clipboard.writeText('{{ group._id }}')">
+            Copy Invite Code
+          </button>
+          <form method="POST" action="/groups/{{ group._id }}/leave">
+            <button class="leave-btn">Leave Group</button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Nav Bar -->
+      <div class="navbar">
+        <button class="nav-btn" onclick="location.href='/'">Home</button>
+        <button class="nav-btn" onclick="location.href='/review/new'">Post</button>
+        <button class="nav-btn" onclick="location.href='/profile'">Profile</button>
+        <button class="nav-btn" onclick="location.href='/groups'">Groups</button>
+      </div>
+
+    </div>
+  </body>
+</html>
