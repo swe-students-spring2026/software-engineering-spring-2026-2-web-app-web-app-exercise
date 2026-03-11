@@ -4,12 +4,13 @@ verify_ssl = true
 name = "pypi"
 
 [packages]
-gitcommitlogger = "*"
-requests = "*"
-pytz = "*"
-python-dateutil = "*"
+flask = "*"
+flask-login = "*"
+pymongo = "*"
+python-dotenv = "*"
+cloudinary = "*"
 
 [dev-packages]
 
 [requires]
-python_version = "3"
+python_version = "3.13"
