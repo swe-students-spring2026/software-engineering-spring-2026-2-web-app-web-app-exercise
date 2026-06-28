@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Events@NYU{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="topbar__brand">Events@NYU</div>
+
+        <nav class="topbar__links">
+  {% if current_user.is_authenticated %}
+    <div class="topbar__left">
+      {% if current_user.role == "organization" %}
+        <a class="topbar__link" href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a class="topbar__link" href="{{ url_for('profile') }}">Profile</a>
+      {% else %}
+        <a class="topbar__link" href="{{ url_for('home') }}">Home</a>
+        <a class="topbar__link" href="{{ url_for('profile') }}">Profile</a>
+      {% endif %}
+    </div>
+
+    <div class="topbar__right">
+      <span class="topbar__user">
+        {{ current_user.name }}
+      </span>
+      <a class="topbar__link" href="{{ url_for('logout') }}">Log out</a>
+    </div>
+  {% else %}
+    <div class="topbar__right">
+      <a class="topbar__link" href="{{ url_for('login') }}">Log in</a>
+      <a class="topbar__link" href="{{ url_for('signup') }}">Sign up</a>
+    </div>
+  {% endif %}
+</nav>
+{% if upcoming_notifications and upcoming_notifications|length > 0 %}
+  <section class="notif-bar">
+    <strong>Reminder:</strong>
+    You have {{ upcoming_notifications|length }} RSVP{% if upcoming_notifications|length != 1 %}s{% endif %} in the next 24 hours:
+    {% for e in upcoming_notifications %}
+      <a class="notif-link" href="{{ url_for('event_detail', event_id=e.id) }}">
+        {{ e.title }}{% if e.time %} ({{ e.time }}){% endif %}
+      </a>{% if not loop.last %}, {% endif %}
+    {% endfor %}
+  </section>
+{% endif %}
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
